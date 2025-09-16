@@ -1,0 +1,5 @@
+com\trackit\ItemController.class
+com\trackit\ItemRepository.class
+com\trackit\ItemHistory.class
+com\trackit\TrackitSpringbootApplication.class
+com\trackit\Item.class
