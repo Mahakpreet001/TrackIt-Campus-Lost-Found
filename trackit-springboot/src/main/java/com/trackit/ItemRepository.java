@@ -8,54 +8,63 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public class ItemRepository {
+public class ItemRepository {   
 
     @Autowired
     private JdbcTemplate jdbc;
+
+    @Autowired
+    private ItemHistoryRepository historyRepository;
 
     public List<Item> findAll() {
         return jdbc.query("SELECT * FROM items ORDER BY id DESC", new BeanPropertyRowMapper<>(Item.class));
     }
 
-
-    public Item save(Item item) {
+    public Item save(Item item, String performedBy) {
         String sql = "INSERT INTO items (name, description, status, reporter, date) VALUES (?, ?, ?, ?, ?) RETURNING *";
         Item savedItem = jdbc.queryForObject(sql, new BeanPropertyRowMapper<>(Item.class),
                 item.getName(), item.getDescription(), item.getStatus(), item.getReporter(), item.getDate());
 
-        logHistory(savedItem.getId(), "Item reported as lost");
+        // Log the initial action based on status
+        if ("found".equalsIgnoreCase(savedItem.getStatus())) {
+            historyRepository.logHistory(savedItem.getId(), savedItem.getName(), 
+                "Item reported as found", savedItem.getReporter(), null, performedBy);
+        } else {
+            historyRepository.logHistory(savedItem.getId(), savedItem.getName(), 
+                "Item reported as lost", savedItem.getReporter(), null, performedBy);
+        }
         return savedItem;
     }
 
-
-    public Item updateStatus(int id, String status) {
+    public Item updateStatus(int id, String status, String performedBy) {
         String sql = "UPDATE items SET status = ? WHERE id = ? RETURNING *";
         Item updatedItem = jdbc.queryForObject(sql, new BeanPropertyRowMapper<>(Item.class), status, id);
 
         if ("retrieved".equalsIgnoreCase(status)) {
-            logHistory(id, "Item marked as found");
+            historyRepository.logHistory(id, updatedItem.getName(), 
+                "Item marked as retrieved", updatedItem.getReporter(), performedBy, performedBy);
         } else {
-            logHistory(id, "Status updated to " + status);
+            historyRepository.logHistory(id, updatedItem.getName(), 
+                "Status updated to " + status, updatedItem.getReporter(), null, performedBy);
         }
         return updatedItem;
     }
 
-    public void delete(int id) {
-        logHistory(id, "Item deleted");
+    public void delete(int id, String performedBy) {
+        // Get item details before deleting
+        String selectSql = "SELECT * FROM items WHERE id = ?";
+        Item item = jdbc.queryForObject(selectSql, new BeanPropertyRowMapper<>(Item.class), id);
+        
+        historyRepository.logHistory(id, item.getName(), 
+            "Item deleted", item.getReporter(), null, performedBy);
         jdbc.update("DELETE FROM items WHERE id = ?", id);
     }
 
-    public void logHistory(int itemId, String action) {
-        String sql = "INSERT INTO item_history (item_id, action, timestamp) VALUES (?, ?, CURRENT_DATE)";
-        jdbc.update(sql, itemId, action);
-    }
-
     public List<ItemHistory> getHistory(int itemId) {
-        String sql = "SELECT * FROM item_history WHERE item_id = ? ORDER BY timestamp DESC";
-        return jdbc.query(sql, new BeanPropertyRowMapper<>(ItemHistory.class), itemId);
+        return historyRepository.getHistoryByItemId(itemId);
     }
 
     public List<ItemHistory> getAllHistory() {
-        throw new UnsupportedOperationException("Unimplemented method 'getAllHistory'");
+        return historyRepository.getAllHistory();
     }
 }

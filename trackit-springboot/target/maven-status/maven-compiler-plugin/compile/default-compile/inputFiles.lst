@@ -1,5 +1,11 @@
-C:\Users\mahak\Downloads\Trackit - (V 2.0) (2)\Trackit - (V 2.0)\trackit-springboot\src\main\java\com\trackit\Item.java
-C:\Users\mahak\Downloads\Trackit - (V 2.0) (2)\Trackit - (V 2.0)\trackit-springboot\src\main\java\com\trackit\ItemController.java
-C:\Users\mahak\Downloads\Trackit - (V 2.0) (2)\Trackit - (V 2.0)\trackit-springboot\src\main\java\com\trackit\ItemHistory.java
-C:\Users\mahak\Downloads\Trackit - (V 2.0) (2)\Trackit - (V 2.0)\trackit-springboot\src\main\java\com\trackit\ItemRepository.java
-C:\Users\mahak\Downloads\Trackit - (V 2.0) (2)\Trackit - (V 2.0)\trackit-springboot\src\main\java\com\trackit\TrackitSpringbootApplication.java
+C:\Users\mahak\Downloads\Trackit - (V 2.0)\Trackit - (V 2.0)\trackit-springboot\src\main\java\com\trackit\AuthController.java
+C:\Users\mahak\Downloads\Trackit - (V 2.0)\Trackit - (V 2.0)\trackit-springboot\src\main\java\com\trackit\AuthService.java
+C:\Users\mahak\Downloads\Trackit - (V 2.0)\Trackit - (V 2.0)\trackit-springboot\src\main\java\com\trackit\Item.java
+C:\Users\mahak\Downloads\Trackit - (V 2.0)\Trackit - (V 2.0)\trackit-springboot\src\main\java\com\trackit\ItemController.java
+C:\Users\mahak\Downloads\Trackit - (V 2.0)\Trackit - (V 2.0)\trackit-springboot\src\main\java\com\trackit\ItemHistory.java
+C:\Users\mahak\Downloads\Trackit - (V 2.0)\Trackit - (V 2.0)\trackit-springboot\src\main\java\com\trackit\ItemHistoryRepository.java
+C:\Users\mahak\Downloads\Trackit - (V 2.0)\Trackit - (V 2.0)\trackit-springboot\src\main\java\com\trackit\ItemRepository.java
+C:\Users\mahak\Downloads\Trackit - (V 2.0)\Trackit - (V 2.0)\trackit-springboot\src\main\java\com\trackit\JwtUtil.java
+C:\Users\mahak\Downloads\Trackit - (V 2.0)\Trackit - (V 2.0)\trackit-springboot\src\main\java\com\trackit\TrackitSpringbootApplication.java
+C:\Users\mahak\Downloads\Trackit - (V 2.0)\Trackit - (V 2.0)\trackit-springboot\src\main\java\com\trackit\User.java
+C:\Users\mahak\Downloads\Trackit - (V 2.0)\Trackit - (V 2.0)\trackit-springboot\src\main\java\com\trackit\UserRepository.java
